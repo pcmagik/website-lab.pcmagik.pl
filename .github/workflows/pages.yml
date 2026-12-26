@@ -1,8 +1,24 @@
 name: Deploy Pages
 on:
   push:
+    paths-ignore:
+      - ".docs/**"
+      - ".claude/**"
+      - ".workflow/**"
+      - ".taskmaster/**"
+      - ".screenshots/**"
+      - ".mockups/**"
+      - "*.md"
     branches: [main, 'fix/**']
   pull_request:
+    paths-ignore:
+      - ".docs/**"
+      - ".claude/**"
+      - ".workflow/**"
+      - ".taskmaster/**"
+      - ".screenshots/**"
+      - ".mockups/**"
+      - "*.md"
     branches: [main]
   workflow_dispatch:
 

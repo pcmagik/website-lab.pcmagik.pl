@@ -9,6 +9,19 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
+OTHER_PROJECTS = [
+    ('stronywarka.pl', 'Strony internetowe dla firm'),
+    ('kasyfiskalnewarka.pl', 'Kasy fiskalne i terminale w Warce'),
+    ('teleasystent.pl', 'Asystent telefoniczny AI dla firm'),
+    ('walidacjaksef.pl', 'Naprawa faktur odrzuconych przez KSeF'),
+    ('prostycmr.pl', 'Listy przewozowe CMR online'),
+    ('generatorksef.pl', 'Darmowy generator faktur XML do KSeF'),
+    ('mateuszpiekut.pl', 'Portfolio Mateusza Piekuta'),
+    ('wizualizacjaksef.pl', 'Faktury KSeF z XML do PDF'),
+    ('ksefczydziala.pl', 'Status KSeF na żywo'),
+]
+
+
 class PublicationTest(unittest.TestCase):
     def setUp(self):
         (ROOT / '.tmp').mkdir(exist_ok=True)
@@ -175,7 +188,11 @@ class PublicationTest(unittest.TestCase):
             self.assertEqual(re.sub(r' aria-current="[^"]*"', '', re.search(r'<header>.*?</header>', page, re.S)[0]), expected_header)
             self.assertEqual(re.search(r'<footer>.*?</footer>', page, re.S)[0], footer)
             self.assertIn('src="/assets/lab.js"', page)
-            self.assertIn('href="/assets/lab.css"', page)
+            self.assertIn('href="/assets/lab.css?v=', page)
+        projects = re.findall(r'<li><a href="https://([^"/]+)/">([^<]+)</a><span>([^<]+)</span></li>', footer)
+        self.assertEqual(projects, [(domain, domain, label) for domain, label in OTHER_PROJECTS])
+        self.assertEqual(re.findall(r'href="https://([^"/]+\.pl)/', footer),
+                         ['lab.pcmagik.pl', 'pcmagik.pl', 'stronywarka.pl'] + [domain for domain, _ in OTHER_PROJECTS])
         episode = (self.root/'episodes/shared/index.html').read_text()
         self.assertIn('<p class="episode-subject">test/model</p>', episode)
         self.assertIn('<h1 class="page-title">Measured question: what you gain, what you lose | PC Magik Lab</h1>', episode)

@@ -187,6 +187,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 32px; color: #9ca7bb
 footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 footer strong { color: #b9c7da; font-size: 12px; font-weight: 500; }
 .copyright { font-size: var(--minimum-text); margin-top: 7px; }
+.copyright a { text-decoration: underline; text-underline-offset: 3px; }
 .socials { display: flex; gap: 22px; flex-wrap: wrap; font-size: var(--minimum-text); }
 @media (max-width: 600px) {
   .socials a[href="/privacy/"] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }

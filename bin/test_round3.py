@@ -77,6 +77,8 @@ class Round3Test(unittest.TestCase):
             if path.name == 'privacy.html':
                 # The approved English policy retains the authority's Polish name.
                 content = content.replace('Prezes Urzędu Ochrony Danych Osobowych', '')
+            # Operator's list of own projects: Polish labels, kept verbatim and marked lang="pl".
+            content = re.sub(r'<div class="wrap other-projects" lang="pl">.*?</div>', '', content)
             self.assertNotRegex(content, '[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]', str(path))
 
     def test_B15_no_generated_fake_link(self):

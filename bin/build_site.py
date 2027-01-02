@@ -1048,6 +1048,11 @@ def build(check=False):
         path = f'/episodes/{ep["slug"]}/'
         outputs[path.strip('/')+'/index.html'] = template('page.html', title=text(ep['title']), description=text(ep['opis']), path=path, body=episode_body(ep, feed), social_card=ep.get('social_card'), episode_count=f'{len(episodes):02}')
     outputs['assets/homepage-benchmarks.json'] = json.dumps(feed, ensure_ascii=False, indent=2, allow_nan=False)+'\n'
+    # Every generated page except the error page belongs in the sitemap.
+    locations = ''.join(f'  <url><loc>https://lab.pcmagik.pl/{text(name.removesuffix("index.html"))}</loc></url>\n'
+                        for name in sorted(outputs) if name.endswith('index.html'))
+    outputs['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + locations + '</urlset>\n')
     # Complete validation and rendering before touching any published file.
     for filename in outputs:
         target = ROOT / filename

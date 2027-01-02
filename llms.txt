@@ -1,0 +1,27 @@
+# PC Magik Lab
+
+> Independent AI benchmark lab. Real models, real hardware, repeated measurements, with published prompts, metrics and model outputs.
+
+PC Magik Lab is run by PC Magik Mateusz Piekut, a computer service and homelab operator from Poland (Warka).
+
+Method: one variable at a time, same prompt and same rig, model reloaded before every run. Benchmark hardware: Ryzen 5 PRO 3600, 32 GB DDR4 ECC and an RTX 3090 with 24 GB VRAM. Local models are served through LM Studio.
+
+## Pages
+
+- [Home](https://lab.pcmagik.pl/): latest experiments and the process behind them
+- [All episodes](https://lab.pcmagik.pl/episodes/): published experiments, prompts and model outputs
+- [DeepSWE-mini ranking](https://lab.pcmagik.pl/ranking/): local model and agent setups compared with official DeepSWE-mini scores
+- [Privacy policy](https://lab.pcmagik.pl/privacy/): site operator and data processing
+
+## Data and sources
+
+- [Episode data (JSON)](https://lab.pcmagik.pl/data/episodes.json): published measurements
+- [Repository](https://github.com/pcmagik/pcmagik-lab): site source and published evidence
+
+## Contact
+
+- Email: serwis [at] pcmagik.pl
+- [YouTube](https://www.youtube.com/@PCMagikLab)
+- [X](https://x.com/PcMagik)
+- [LinkedIn](https://www.linkedin.com/in/mateusz-piekut/)
+- [Facebook](https://www.facebook.com/Pcmagik/)
